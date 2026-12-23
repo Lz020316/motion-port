@@ -8,7 +8,15 @@ Open the downloaded file in a current Chromium browser. No server, account or up
 
 ![Motion Port with the empty preview and export settings](preview.png)
 
-## Try it
+## Try a working switch
+
+1. Download [RiveSignalSwitch.json](https://github.com/Lz020316/motion-port/releases/download/v1.0.0/RiveSignalSwitch.json). In GDevelop Desktop, open a spare project and select [Import extension](https://wiki.gdevelop.io/gdevelop5/extensions/search/) next to **Create a new extension**.
+2. Create a `SignalSwitch` object and place it in the scene. Start a game preview to see the switch. It starts with a slate track and the knob on the left.
+3. Add the **Enable Active** action at the beginning of the scene and restart the preview. The track turns green and the knob slides right. Use **Disable Active** to turn it back off. To make the switch clickable, use GDevelop events to handle the click.
+
+To test the exporter, open [SignalSwitch.riv](https://github.com/Lz020316/motion-port/releases/download/v1.0.0/SignalSwitch.riv) in Motion Port and toggle **Active**. The artwork is original to this project and available under the [MIT license](LICENSE).
+
+## Use your own artwork
 
 1. Open a self-contained `.riv` file up to 8 MiB. Pick an artboard and a state machine or timeline. Try any listed inputs. Preview values do not change the original defaults.
 2. Choose a unique object name beginning with a capital letter. Export the extension.
@@ -23,7 +31,7 @@ This independent integration runs in the game at runtime. It does not install an
 
 The first version supports top-level state machine inputs and timelines. It does not map nested inputs, data binding, remote assets or built-in Rive pointer listeners. The pinned runtime still supports the legacy input and timeline APIs. Recheck these before changing versions.
 
-Four exported files were compiled with GDevelop's 5.7.290-0 JavaScript bindings and exercised with [GDJS](https://github.com/4ian/GDevelop/tree/c44ba249540bcad7efc5e25805a5a5e052119c16/GDJS) and PixiJS 7.4.2 in offline Chromium. Checks included rendered pixels, independent instances, transforms, object deletion and scene unload. These checks did not cover manual import through the desktop editor, mobile packaging or older engines. Try a small file first.
+Five exported files were compiled with GDevelop's 5.7.290-0 JavaScript bindings and exercised with [GDJS](https://github.com/4ian/GDevelop/tree/c44ba249540bcad7efc5e25805a5a5e052119c16/GDJS) and PixiJS 7.4.2 in offline Chromium. Checks included rendered pixels, independent instances, a switch action sent before loading finished, transforms, object deletion and scene unload. These checks did not cover manual import through the desktop editor, mobile packaging or older engines. Try a small file first.
 
 To request support, share the engine version, input type and expected result in an issue. Please do not upload private assets, code or credentials.
 
