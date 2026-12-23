@@ -1,0 +1,42 @@
+# Motion Port
+
+Turn a Rive file into a GDevelop 2D object. A designer can test a state machine, export one JSON file and give it to a game developer. The game can run offline.
+
+**[Download the standalone HTML](https://github.com/Lz020316/motion-port/releases/latest/download/motion-port.html)** · [Release notes](https://github.com/Lz020316/motion-port/releases/latest) · [Report an issue](https://github.com/Lz020316/motion-port/issues)
+
+Open the downloaded file in a current Chromium browser. No server, account or upload is needed. Use trusted assets that you have permission to distribute. The extension includes the entire source Rive file, even if you select just one artboard.
+
+![Motion Port with the empty preview and export settings](preview.png)
+
+## Try it
+
+1. Open a self-contained `.riv` file up to 8 MiB. Pick an artboard and a state machine or timeline. Try any listed inputs. Preview values do not change the original defaults.
+2. Choose a unique object name beginning with a capital letter. Export the extension.
+3. In a copy of your project in GDevelop Desktop, use [Import extension](https://wiki.gdevelop.io/gdevelop5/extensions/search/) and select the JSON. Create the object, place it in a 2D scene and start a game preview. The scene editor may show an empty frame.
+4. Use object actions to set numbers, turn booleans on or off and fire triggers. Wire your own GDevelop mouse or touch conditions to those actions. The object also exposes pause, resume, ready and load-failure controls.
+
+For example, try the Rive project's [rating sample](https://github.com/rive-app/rive-wasm/blob/master/js/examples/_frameworks/parcel_example_canvas/rating_animation.riv) with its state machine. Name the object `Score`. Give two instances a rating of 1. Change the rating of one instance to 5. The other should stay at 1.
+
+## Scope and checks
+
+This independent integration runs in the game at runtime. It does not install an editor renderer. It uses the Rive Canvas 2.61.0 runtime and a PixiJS texture per instance. The longest side is limited to 2,048 pixels. Each JSON includes roughly 4 MB of runtime code before your file is added. Reuse instances of one object where possible.
+
+The first version supports top-level state machine inputs and timelines. It does not map nested inputs, data binding, remote assets or built-in Rive pointer listeners. The pinned runtime still supports the legacy input and timeline APIs. Recheck these before changing versions.
+
+Four exported files were compiled with GDevelop's 5.7.290-0 JavaScript bindings and exercised with [GDJS](https://github.com/4ian/GDevelop/tree/c44ba249540bcad7efc5e25805a5a5e052119c16/GDJS) and PixiJS 7.4.2 in offline Chromium. Checks included rendered pixels, independent instances, transforms, object deletion and scene unload. These checks did not cover manual import through the desktop editor, mobile packaging or older engines. Try a small file first.
+
+To request support, share the engine version, input type and expected result in an issue. Please do not upload private assets, code or credentials.
+
+## Build from source
+
+Use Python 3.10+ and Node.js 18+ with npm. From this directory run
+
+```sh
+npm install --no-save --ignore-scripts --no-audit --no-fund @rive-app/canvas-single@2.61.0
+node check.cjs
+python3 build.py node_modules/@rive-app/canvas-single motion-port.html
+```
+
+The build embeds the browser runtime and its [MIT notice](RIVE-LICENSE). The packaging checks cover object metadata and generated actions. They do not run the game engine.
+
+Motion Port code is available under the [MIT license](LICENSE). Rive remains under its own license. Your files and artwork remain yours.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Motion Port · Rive to GDevelop</title>
+<style>/*STYLE*/</style>
+<body>
+<header>
+  <svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path fill="#d5ad00" d="m17 5 13 4v13l-13-4z"/><path fill="#ffe346" d="M1 13 21 4q2-1 4 0l5 3v5l-6 2-1-2-22 11z"/></svg>
+  Motion Port <span class="line"></span><small><i></i> Offline</small>
+</header>
+<main>
+  <h1>Rive to GDevelop</h1>
+  <p class="intro">Preview a Rive animation and turn it into a 2D game object.</p>
+  <div class="workspace">
+    <section id="stage" aria-label="Animation preview">
+      <div class="stageHead" id="toolbar" hidden>
+        <button id="change">Change file</button><button id="pause">Pause</button>
+      </div>
+      <button id="open">
+        <svg viewBox="0 0 220 200" width="200" aria-hidden="true">
+          <defs>
+            <linearGradient id="a" x1="0" y1="0" x2=".8" y2=".45"><stop stop-color="#f0d6ff"/><stop offset=".65" stop-color="#9065b4"/><stop offset="1" stop-color="#c692f2"/></linearGradient>
+            <linearGradient id="b" x1="0" y1=".5" x2="1" y2=".3"><stop stop-color="#794a90"/><stop offset=".33" stop-color="#e5a82d"/><stop offset=".68" stop-color="#ffe323"/><stop offset="1" stop-color="#ffd414"/></linearGradient>
+            <linearGradient id="c"><stop stop-color="#ffce12"/><stop offset=".33" stop-color="#feef26"/><stop offset=".72" stop-color="#ffe016"/><stop offset=".8" stop-color="#ffcd22"/><stop offset=".9" stop-color="#d7a7ee"/><stop offset="1" stop-color="#ba87e9"/></linearGradient>
+          </defs>
+          <path fill="url(#a)" d="M149 34 203 29 198 65Q198 74 189 78L148 95Q144 97 144 92Z"/>
+          <path fill="url(#a)" d="M79 133 151 145 149 164Q149 171 142 173L86 190Q78 193 78 184Z"/>
+          <path fill="url(#b)" d="M21 95 34 75 147 123Q155 126 153 134L149 164Q148 169 145 171Q148 166 138 163L23 122Q13 119 16 110Z"/>
+          <path fill="url(#c)" d="M16 110 25 65Q27 56 36 52L150 7Q159 3 167 8L198 24Q204 27 203 36L198 69Q199 62 192 60L162 54Q156 53 149 56L32 101Q16 107 16 114Z"/>
+        </svg>
+        <strong>Open a .riv file</strong><span>or drop it here</span>
+      </button>
+      <input type="file" accept=".riv" hidden id="pick">
+      <div id="viewer" hidden></div>
+      <div class="stageFoot"><span id="fileName">LOCAL PREVIEW</span><span id="size">8 MB MAX</span></div>
+    </section>
+    <form id="panel">
+      <div class="panelHead"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h4m5 0h11M2 12h12m5 0h3M2 19h6m5 0h9"/><circle cx="8.5" cy="5" r="2.4"/><circle cx="16.5" cy="12" r="2.4"/><circle cx="10.5" cy="19" r="2.4"/></svg>Export <small>GDevelop object</small></div>
+      <label>Artboard<select id="board" disabled><option>Choose a file first</option></select></label>
+      <label>Playback<select id="mode" disabled><option>State machine or timeline</option></select></label>
+      <label>Object name<input id="name" placeholder="MyRiveObject" required pattern="[A-Z][a-zA-Z0-9]{0,39}" maxlength="40" title="Start with A–Z and use only letters and numbers." disabled></label>
+      <div id="controls" hidden></div>
+      <p id="notice" role="status" aria-live="polite">Files stay on this device. Use a trusted file with embedded assets.</p>
+      <button id="save" disabled><svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 14v6h16v-6M12 15V3m-5 5 5-5 5 5"/></svg> Export extension</button>
+    </form>
+  </div>
+  <details id="guide"><summary>Using your extension in GDevelop</summary>
+    <ol><li>In GDevelop Desktop, open the project manager and go to <b>Functions / Extensions</b>. Choose <b>Import extension</b> and select the downloaded JSON.</li>
+    <li>Add a new object using the name you chose. Place it in a 2D scene and run a preview. The scene editor may show an empty frame.</li>
+    <li>Use the object's actions to control playback and named state machine inputs. Use GDevelop events for clicks and touches.</li></ol>
+    <p>Each extension embeds one artboard selection, the full source file and a copy of Rive Canvas 2.61.0. Choose different names for different exports. Test large assets in a copy of your project. External assets, data binding, nested inputs and live editing are outside this version.</p>
+  </details>
+</main>
+<footer>Motion Port 1.0 <span>Independent tool · Rive Canvas 2.61.0</span></footer>
+<script id="library">/*RIVE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
