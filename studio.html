@@ -8,7 +8,7 @@
 <body>
 <header>
   <svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path fill="#d5ad00" d="m17 5 13 4v13l-13-4z"/><path fill="#ffe346" d="M1 13 21 4q2-1 4 0l5 3v5l-6 2-1-2-22 11z"/></svg>
-  Motion Port <span class="line"></span><small><i></i> Offline</small>
+  Motion Port <span class="line"></span><small><i></i> On device</small>
 </header>
 <main>
   <h1>Rive to GDevelop</h1>
@@ -32,6 +32,7 @@
         </svg>
         <strong>Open a .riv file</strong><span>or drop it here</span>
       </button>
+      <button id="sample">Try a sample switch</button>
       <input type="file" accept=".riv" hidden id="pick">
       <div id="viewer" hidden></div>
       <div class="stageFoot"><span id="fileName">LOCAL PREVIEW</span><span id="size">8 MB MAX</span></div>
@@ -39,7 +40,7 @@
     <form id="panel">
       <div class="panelHead"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h4m5 0h11M2 12h12m5 0h3M2 19h6m5 0h9"/><circle cx="8.5" cy="5" r="2.4"/><circle cx="16.5" cy="12" r="2.4"/><circle cx="10.5" cy="19" r="2.4"/></svg>Export <small>GDevelop object</small></div>
       <label>Artboard<select id="board" disabled><option>Choose a file first</option></select></label>
-      <label>Playback<select id="mode" disabled><option>State machine or timeline</option></select></label>
+      <label>Playback<select id="mode" disabled><option>Choose a file first</option></select></label>
       <label>Object name<input id="name" placeholder="MyRiveObject" required pattern="[A-Z][a-zA-Z0-9]{0,39}" maxlength="40" title="Start with A–Z and use only letters and numbers." disabled></label>
       <div id="controls" hidden></div>
       <p id="notice" role="status" aria-live="polite">Files stay on this device. Use a trusted file with embedded assets.</p>
@@ -53,7 +54,7 @@
     <p>Each extension embeds one artboard selection, the full source file and a copy of Rive Canvas 2.61.0. Choose different names for different exports. Test large assets in a copy of your project. External assets, data binding, nested inputs and live editing are outside this version.</p>
   </details>
 </main>
-<footer>Motion Port 1.0 <span>Independent tool · Rive Canvas 2.61.0</span></footer>
+<footer>Motion Port 1.1 <span>Independent tool · Rive Canvas 2.61.0</span></footer>
 <script id="library">/*RIVE*/</script>
 <script>/*APP*/</script>
 </body>

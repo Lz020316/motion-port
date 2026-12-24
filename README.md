@@ -2,7 +2,11 @@
 
 Turn a Rive file into a GDevelop 2D object. A designer can test a state machine, export one JSON file and give it to a game developer. The game can run offline.
 
-**[Download the standalone HTML](https://github.com/Lz020316/motion-port/releases/latest/download/motion-port.html)** · [Release notes](https://github.com/Lz020316/motion-port/releases/latest) · [Report an issue](https://github.com/Lz020316/motion-port/issues) · [Paid integration](#paid-integration)
+**[Open Motion Port in your browser](https://lz020316.github.io/motion-port/)** · [Download the standalone HTML](https://github.com/Lz020316/motion-port/releases/latest/download/motion-port.html) · [Report an issue](https://github.com/Lz020316/motion-port/issues) · [Paid integration](#paid-integration)
+
+On the web, choose **Try a sample switch**, tap the switch to turn it green, then choose **Export extension**. The JSON is ready to import into GDevelop. The switch starts off when the game runs.
+
+The web tool processes files locally. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitors’ IP addresses when serving the page. For an offline start, download the [v1.0.0 release](https://github.com/Lz020316/motion-port/releases/tag/v1.0.0) and open the sample file separately.
 
 Open the downloaded file in a current Chromium browser. No server, account or upload is needed. Use trusted assets that you have permission to distribute. The extension includes the entire source Rive file, even if you select just one artboard.
 

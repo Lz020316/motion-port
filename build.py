@@ -1,4 +1,5 @@
 """Build a single offline HTML file from a pinned Rive distribution."""
+from base64 import b64encode
 from pathlib import Path
 import json
 import re
@@ -14,6 +15,8 @@ library = re.sub(r'^//# sourceMappingURL=.*$', '', (vendor / 'rive.js').read_tex
 license_text = (root / 'RIVE-LICENSE').read_text()
 library = '/* ' + license_text + ' */\n' + library
 app = '\n'.join((root / f).read_text() for f in ['runtime.js','extension.js','studio.js'])
+app = '/* ' + (root / 'LICENSE').read_text() + ' */\n' + app
+app = app.replace('/*SAMPLE*/', b64encode((root / 'SignalSwitch.riv').read_bytes()).decode('ascii'))
 html = (root / 'studio.html').read_text().replace('/*STYLE*/', (root / 'studio.css').read_text())
 if '</script' in (library + app).lower():
     raise ValueError('Unexpected script terminator')

@@ -1,6 +1,7 @@
 "use strict";
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(el=>[el.id,el]));
-let generation=0, player, source, boards, options, selection, timer;
+const sample=new File([Uint8Array.from(atob("/*SAMPLE*/"),c=>c.charCodeAt(0))],"SignalSwitch.riv");
+let generation=0, player, source, boards, options, selection, timer, isSample;
 
 function message(text,error=false) {
   ui.notice.textContent=text;
@@ -24,7 +25,7 @@ function reset(error) {
   stop();
   boards=source=null;
   ui.board.replaceChildren(new Option("Choose a file first"));
-  ui.mode.replaceChildren(new Option("State machine or timeline"));
+  ui.mode.replaceChildren(new Option("Choose a file first"));
   ui.name.value="";
   ui.name.disabled=ui.board.disabled=ui.mode.disabled=true;
   ui.fileName.textContent="LOCAL PREVIEW";
@@ -122,7 +123,19 @@ function preview() {
         ui.size.textContent=width+" × "+height;
         ui.pause.disabled=!(choice.machine||choice.animation);
         ui.save.disabled=false;
-        message("Export includes the full .riv file and an offline runtime. Preview values stay here.");
+        const active=isSample && ui.controls.querySelector('input[type=checkbox]');
+        if(active){
+          const toggle=document.createElement("button");
+          toggle.setAttribute("aria-label","Toggle sample switch");
+          const sync=()=>toggle.setAttribute("aria-pressed",active.checked);
+          active.addEventListener("change",sync);
+          sync();
+          toggle.onclick=()=>active.click();
+          ui.viewer.append(toggle);
+          message("Tap the switch or change Active. The exported switch starts off.");
+        } else {
+          message("Export includes the full .riv file and an offline runtime. Preview values stay here.");
+        }
       }
     });
   } catch { fail(); }
@@ -139,6 +152,7 @@ async function openFile(file){
     if(ticket!==generation) return;
     if(bytes.length<8 || String.fromCharCode(...bytes.subarray(0,4))!=="RIVE") return reset("This file has no Rive header. Export a new .riv file.");
     source=bytes;
+    isSample=file===sample;
     boards=null;
     ui.fileName.textContent=file.name;
     ui.size.textContent="LOADING";
@@ -152,6 +166,7 @@ async function openFile(file){
 }
 
 ui.open.onclick=ui.change.onclick=()=>ui.pick.click();
+ui.sample.onclick=()=>openFile(sample);
 ui.pick.onchange=()=>{openFile(ui.pick.files[0]);ui.pick.value="";};
 ui.board.onchange=()=>{updateOptions();preview();};
 ui.mode.onchange=preview;
