@@ -2,7 +2,7 @@
 
 Turn a Rive file into a GDevelop 2D object. A designer can test a state machine, export one JSON file and give it to a game developer. The game can run offline.
 
-**[Download the standalone HTML](https://github.com/Lz020316/motion-port/releases/latest/download/motion-port.html)** · [Release notes](https://github.com/Lz020316/motion-port/releases/latest) · [Report an issue](https://github.com/Lz020316/motion-port/issues)
+**[Download the standalone HTML](https://github.com/Lz020316/motion-port/releases/latest/download/motion-port.html)** · [Release notes](https://github.com/Lz020316/motion-port/releases/latest) · [Report an issue](https://github.com/Lz020316/motion-port/issues) · [Paid integration](#paid-integration)
 
 Open the downloaded file in a current Chromium browser. No server, account or upload is needed. Use trusted assets that you have permission to distribute. The extension includes the entire source Rive file, even if you select just one artboard.
 
@@ -34,6 +34,12 @@ The first version supports top-level state machine inputs and timelines. It does
 Five exported files were compiled with GDevelop's 5.7.290-0 JavaScript bindings and exercised with [GDJS](https://github.com/4ian/GDevelop/tree/c44ba249540bcad7efc5e25805a5a5e052119c16/GDJS) and PixiJS 7.4.2 in offline Chromium. Checks included rendered pixels, independent instances, a switch action sent before loading finished, transforms, object deletion and scene unload. These checks did not cover manual import through the desktop editor, mobile packaging or older engines. Try a small file first.
 
 To request support, share the engine version, input type and expected result in an issue. Please do not upload private assets, code or credentials.
+
+## Paid integration
+
+Suppose a settings menu has separate switches for subtitles and vibration. A player turns off vibration, leaves the scene and returns. Subtitles should still be on, and vibration should stay off.
+
+The free switch handles the animation. Restoring saved choices takes GDevelop events. [Ask about a paid integration](https://github.com/Lz020316/motion-port/issues/new?title=Motion%20Port%20%7C%20Paid%20integration&body=This%20request%20is%20public.%20Use%20a%20made-up%20example%20only.%20Leave%20out%20project%20files%2C%20private%20links%2C%20account%20details%20and%20contact%20information.%0A%0AGDevelop%20version%20and%20target%20platform%3A%0A%0AWhat%20should%20the%20player%20do%3F%0A%0AWhat%20should%20change%20on%20screen%2C%20and%20what%20should%20stay%20the%20same%3F) if you’d like help connecting the two. The request is public. Use a fictional example and leave out files and contact details.
 
 ## Build from source
 
