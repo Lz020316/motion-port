@@ -25,7 +25,7 @@ p{margin:0}.intro{font-size:clamp(16px,1.5vw,21px);color:#c3c4cc;margin-bottom:2
 #open[hidden]+#sample{display:none}
 button,input,select{color:inherit;font:inherit;cursor:pointer;border:1px solid #555760;border-radius:8px;background:#17181e}
 button{padding:6px 12px}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cab5ff;outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cab5ff;outline-offset:3px}
 button:hover:not(:disabled){border-color:#f3e293}
 #open{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0}
 #open:focus-visible{outline-offset:-8px}
@@ -57,6 +57,8 @@ input{cursor:text}input::placeholder{color:#b7b8c1}select:disabled,input:disable
 #save:hover:not(:disabled){background:#ffed77}#save:disabled{cursor:not-allowed;background:#deca51;color:#312c13}
 details{max-width:780px;margin:22px 0;color:#bdbfc9;font-size:14px}
 summary{cursor:pointer;color:#e1e1e9;font-weight:600}li{margin-bottom:8px}
+.integration{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin:-6px 0 20px;font-size:14px;color:var(--soft)}
+.integration a{color:#cab5ff;text-underline-offset:3px;padding:5px 0}
 footer{justify-content:space-between;padding:18px 0 24px;border-top:1px solid #303138;font-size:11px;letter-spacing:.02em}
 @media(max-width:780px){
   .workspace{grid-template-columns:100%}#stage{min-height:332px}#panel{gap:16px;padding:20px}
@@ -114,6 +116,9 @@ footer{justify-content:space-between;padding:18px 0 24px;border-top:1px solid #3
     <li>Use the object's actions to control playback and named state machine inputs. Use GDevelop events for clicks and touches.</li></ol>
     <p>Each extension embeds one artboard selection, the full source file and a copy of Rive Canvas 2.61.0. Choose different names for different exports. Test large assets in a copy of your project. External assets, data binding, nested inputs and live editing are outside this version.</p>
   </details>
+  <p class="integration">Need a switch to remember its setting between scenes?
+    <a href="https://github.com/Lz020316/motion-port#paid-integration" target="_blank" rel="noopener noreferrer">Paid integration help on GitHub ↗</a>
+  </p>
 </main>
 <footer>Motion Port 1.1 <span>Independent tool · Rive Canvas 2.61.0</span></footer>
 <script id="library">/* MIT License
