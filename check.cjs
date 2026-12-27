@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const script = name=>fs.readFileSync(path.join(__dirname,name),'utf8');
+assert.match(script('studio.html'), /\/\*APP\*\/[\s\S]*\/\*RIVE\*\//, 'Controls must bind before the large embedded runtime loads');
 const context = vm.createContext({btoa});
 for(const file of ['runtime.js','extension.js']) vm.runInContext(script(file),context);
 const spec = {name:"Score",width:240,height:120,artboard:'test "board"', machine:'Main',

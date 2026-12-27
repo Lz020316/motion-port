@@ -1,5 +1,7 @@
 "use strict";
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(el=>[el.id,el]));
+// Bind the controls before the embedded runtime finishes downloading.
+const runtimeReady=new Promise(resolve=>document.addEventListener("DOMContentLoaded",resolve,{once:true}));
 const sample=new File([Uint8Array.from(atob("/*SAMPLE*/"),c=>c.charCodeAt(0))],"SignalSwitch.riv");
 let generation=0, player, source, boards, options, selection, timer, isSample;
 
@@ -161,12 +163,20 @@ async function openFile(file){
     ui.board.disabled=ui.mode.disabled=ui.name.disabled=true;
     ui.viewer.hidden=ui.toolbar.hidden=false;
     ui.open.hidden=true;
+    if(!window.rive?.Rive){
+      ui.viewer.textContent="Loading animation engine…";
+      message("Your file stays on this device. Preview will start automatically.");
+      await runtimeReady;
+      if(ticket!==generation) return;
+      if(!window.rive?.Rive) return reset("The animation engine could not load. Reload this page and try again.");
+    }
     preview();
   } catch { if(ticket===generation) reset("File could not be read. Try a local copy."); }
 }
 
 ui.open.onclick=ui.change.onclick=()=>ui.pick.click();
 ui.sample.onclick=()=>openFile(sample);
+ui.open.disabled=ui.sample.disabled=false;
 ui.pick.onchange=()=>{openFile(ui.pick.files[0]);ui.pick.value="";};
 ui.board.onchange=()=>{updateOptions();preview();};
 ui.mode.onchange=preview;
@@ -187,7 +197,7 @@ ui.panel.onsubmit=e=>{
   e.preventDefault();
   if (!selection || ui.save.disabled) return;
   try {
-    const data=makeExtension({...selection,name:ui.name.value},source,ui.library.textContent);
+    const data=makeExtension({...selection,name:ui.name.value},source,document.getElementById("library").textContent);
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
     const link=document.createElement("a");
     link.href=url;

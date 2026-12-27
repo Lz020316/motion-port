@@ -21,6 +21,7 @@ button,input,select{color:inherit;font:inherit;cursor:pointer;border:1px solid #
 button{padding:6px 12px}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cab5ff;outline-offset:3px}
 button:hover:not(:disabled){border-color:#f3e293}
+#stage button:disabled{opacity:.6;cursor:wait}
 #open{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0}
 #open:focus-visible{outline-offset:-8px}
 #open svg{width:clamp(110px,14vw,196px);filter:drop-shadow(0 14px 19px #ab80fb21);transition:transform .2s}
