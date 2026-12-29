@@ -41,9 +41,13 @@ To request support, share the engine version, input type and expected result in 
 
 ## Paid integration
 
-Suppose a settings menu has separate switches for subtitles and vibration. A player turns off vibration, leaves the scene and returns. Subtitles should still be on, and vibration should stay off.
+**Two switches across scenes · US$49 estimate.** The free extension animates each switch. If your game needs to remember two choices until the player quits, I can wire up the GDevelop events in a small example project.
 
-The free switch handles the animation. Restoring saved choices takes GDevelop events. [Ask about a paid integration](https://github.com/Lz020316/motion-port/issues/new?title=Motion%20Port%20%7C%20Paid%20integration&body=This%20request%20is%20public.%20Use%20a%20made-up%20example%20only.%20Leave%20out%20project%20files%2C%20private%20links%2C%20account%20details%20and%20contact%20information.%0A%0AGDevelop%20version%20and%20target%20platform%3A%0A%0AWhat%20should%20the%20player%20do%3F%0A%0AWhat%20should%20change%20on%20screen%2C%20and%20what%20should%20stay%20the%20same%3F) if you’d like help connecting the two. The request is public. Use a fictional example and leave out files and contact details.
+**What you get.** A two-scene GDevelop project using the sample switch, an event sheet you can copy and a short test checklist for one agreed platform. Saving to disk or syncing accounts would need a separate quote.
+
+**How to check it.** Turn subtitles on and vibration off. Leave Settings, then return. Both choices should stick. Turn vibration on, revisit Settings and check that subtitles stayed on. Restart the game to restore the defaults.
+
+[Ask about a paid integration](https://github.com/Lz020316/motion-port/issues/new?title=Motion%20Port%20%7C%20Paid%20integration&body=This%20request%20is%20public.%20Use%20a%20fictional%20example%20only.%20Leave%20out%20files%2C%20contact%20details%2C%20private%20links%20and%20account%20information.%0A%0AScope%3A%20Two%20switches%20across%20scenes%20%28estimated%20US%2449%29.%20Edit%20this%20line%20for%20a%20different%20request.%0AGDevelop%20version%20and%20target%20platform%3A%0AWhich%20settings%20should%20survive%20a%20scene%20change%3F%0AWhat%20should%20reset%20when%20the%20game%20restarts%3F). Tell me your GDevelop version and platform. GitHub issues are public. Use made-up settings and omit project files and contact details. We’ll agree on scope and a fixed fee in writing before work starts.
 
 ## Build from source
 
